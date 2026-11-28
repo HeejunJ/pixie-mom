@@ -1,0 +1,14 @@
+{
+  "hosting": {
+    "target": "pixiemom-site",
+    "public": ".",
+    "ignore": ["firebase.json", ".firebaserc", "README.md", "**/.*"],
+    "cleanUrls": true,
+    "headers": [
+      {
+        "source": "**/*.@(css|woff2)",
+        "headers": [{ "key": "Cache-Control", "value": "max-age=604800" }]
+      }
+    ]
+  }
+}
