@@ -1,186 +1,141 @@
-/* PixieMom site. Same tokens as the app: bone paper, forest ink, brass accent. */
+/* ============================================================
+   PixieMom — site
+   The same editorial design as the printed book ("The Stage Book")
+   and the PixieFits site: one publisher, three surfaces.
+
+   Palette is PixieMom's own — the forest / bone / brass tokens the
+   app uses, written longhand. Typography is the house system:
+   Prata for short text set large, Instrument Serif for sentences,
+   Inter for body, IBM Plex Mono for labels.
+
+   Every selector the old stylesheet had is kept, because
+   privacy.html and terms.html share this file.
+   ============================================================ */
+
+/* Self-hosted: the site hosts a privacy policy, so it should not
+   itself make a third-party request to render its own text. */
+@font-face { font-family: "Prata"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/prata-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Serif"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/instrument-serif-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Serif"; font-weight: 400; font-style: italic; font-display: swap;
+  src: url("assets/fonts/instrument-serif-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/inter-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 500; font-style: normal; font-display: swap;
+  src: url("assets/fonts/inter-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 600; font-style: normal; font-display: swap;
+  src: url("assets/fonts/inter-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Plex Mono"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Plex Mono"; font-weight: 500; font-style: normal; font-display: swap;
+  src: url("assets/fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2"); }
+
 :root {
-  --bone: #f4f1e9;
-  --paper: #faf8f3;
-  --forest: #1e3a2b;
-  --brass: #a98b5d;
-  --muted: #5e6b62;
-  --line: #ddd8cb;
-  --radius: 4px;
+  --bone:    #F4F0E7;
+  --paper:   #FAF8F1;
+  --forest:  #1D3A2B;
+  --brass:   #A98B5D;
+  --cream:   #E9E4D8;
+  --muted:   #5C6B63;
+  --rule:    #DCD6C9;
+  --alarm:   #A63F33;
+
+  --font:  "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --hero:  "Prata", "Instrument Serif", Georgia, serif;
+  --mono:  "Plex Mono", ui-monospace, monospace;
+  --wrap: 1060px;
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+/* Both display faces ship one weight; without this the browser fakes a
+   bold and smears the strokes they are chosen for. */
+h1, h2, h3, h4 { font-weight: 400; }
 
-html {
-  -webkit-text-size-adjust: 100%;
-}
-
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body {
-  margin: 0;
-  background: var(--bone);
-  color: var(--forest);
-  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-  font-size: 17px;
-  line-height: 1.65;
+  margin: 0; background: var(--bone); color: var(--forest);
+  font-family: var(--font); font-size: 17px; line-height: 1.68;
   -webkit-font-smoothing: antialiased;
 }
+.wrap { width: min(var(--wrap), calc(100% - 48px)); margin: 0 auto; }
+a { color: var(--forest); text-decoration-color: var(--brass); text-underline-offset: 3px; }
+a:hover { color: var(--brass); }
 
-.wrap {
-  max-width: 44rem;
-  margin: 0 auto;
-  padding: 0 1.5rem;
-}
+/* ---------- masthead ---------- */
+header.site { border-bottom: 1px solid var(--rule); background: var(--bone);
+  position: sticky; top: 0; z-index: 50; }
+header.site .wrap { display: flex; align-items: center; justify-content: space-between;
+  gap: 20px; padding: 16px 0; }
+.mark { font-family: var(--hero); font-size: 21px; text-decoration: none; letter-spacing: -.005em; }
+nav a { font-family: var(--mono); font-size: 11px; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--muted); text-decoration: none; margin-left: 24px; }
+nav a:hover { color: var(--brass); }
 
-header.site {
-  border-bottom: 1px solid var(--line);
-}
+/* ---------- the cover, on a screen ---------- */
+.cover { background: var(--forest); color: var(--bone); padding: 104px 0 96px; }
+.cover .kicker { color: var(--brass); }
+/* 16ch dropped "it." alone onto a third line. Prata is ~40% wider than
+   Instrument Serif, so a measure set by eye for one is wrong for the other. */
+.cover h1 { font-family: var(--hero); font-size: clamp(38px, 5vw, 60px);
+  line-height: 1.07; margin: 24px 0 0; max-width: 22ch; }
+.cover h1 em { font-style: normal; color: var(--brass); }
+.cover .standfirst { color: #CFD8D1; border: 0; padding: 0; margin-top: 26px; }
+.cover .rule { width: 36px; height: 1px; background: var(--brass); margin: 34px 0 0; }
+.cover .mono { color: #93A399; margin-top: 10px; max-width: none; }
+@media (max-width: 760px) { .cover { padding: 66px 0 60px; } }
 
-header.site .wrap {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-top: 1.5rem;
-  padding-bottom: 1.5rem;
-}
+/* ---------- type ---------- */
+h1 { font-family: var(--hero); font-size: clamp(34px, 4.6vw, 54px); line-height: 1.08; margin: 0; }
+h1 em { font-style: normal; color: var(--brass); }
+h2 { font-family: var(--serif); font-size: clamp(26px, 3.2vw, 36px); line-height: 1.12;
+  margin: 0 0 16px; max-width: 22ch; }
+h3 { font-family: var(--serif); font-size: 21px; line-height: 1.25; margin: 0 0 8px; }
+.standfirst { font-family: var(--serif); font-style: italic;
+  font-size: clamp(19px, 2.3vw, 25px); line-height: 1.46; max-width: 58ch;
+  margin: 24px 0 0; padding-bottom: 26px; border-bottom: 1px solid var(--rule); }
+.kicker { font-family: var(--mono); font-size: 11px; font-weight: 500;
+  letter-spacing: .18em; text-transform: uppercase; color: var(--brass); margin: 0; }
+p { margin: 0 0 1em; max-width: 62ch; }
+ul { padding-left: 20px; }
+li { margin: 6px 0; max-width: 62ch; }
+.mono { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; color: var(--muted); }
 
-.mark {
-  font-family: "Instrument Serif", Georgia, serif;
-  font-size: 1.4rem;
-  text-decoration: none;
-  color: var(--forest);
-}
+/* ---------- sections ---------- */
+.band { padding: 80px 0; border-top: 1px solid var(--rule); }
+.band--cream { background: var(--cream); border-top: 0; }
+.band--forest { background: var(--forest); color: var(--bone); border-top: 0; }
+.band--forest h2 { font-family: var(--hero); }
+.band--forest p { color: #CFD8D1; }
+.band--forest .kicker { color: var(--brass); }
+@media (max-width: 760px) { .band { padding: 54px 0; } }
 
-nav a {
-  color: var(--muted);
-  font-size: 0.85rem;
-  text-decoration: none;
-  margin-left: 1.25rem;
-}
+/* ---------- three strands ---------- */
+.strands { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 34px; }
+.strand { border-top: 1px solid var(--brass); padding-top: 18px; }
+.strand h3 { font-size: 23px; }
+.strand p { color: var(--muted); font-size: 16px; margin: 0; }
+@media (max-width: 760px) { .strands { grid-template-columns: 1fr; gap: 28px; } }
 
-nav a:hover {
-  color: var(--forest);
-}
+/* ---------- notices: the book's "what this is not" ---------- */
+.card { background: var(--paper); border-left: 2px solid var(--brass);
+  padding: 26px 30px; margin: 26px 0 0; }
+.card p:last-child { margin-bottom: 0; }
+.card--alarm { border-left-color: var(--alarm); }
 
-h1 {
-  font-family: "Instrument Serif", Georgia, serif;
-  font-size: clamp(2.25rem, 6vw, 3.4rem);
-  line-height: 1.08;
-  font-weight: 400;
-  margin: 2.5rem 0 0;
-}
+/* ---------- legal documents ---------- */
+.legal { padding: 56px 0 96px; }
+.legal h1 { font-size: clamp(30px, 4.2vw, 46px); margin-bottom: 8px; }
+.legal h2 { font-family: var(--serif); font-size: 25px; margin: 42px 0 10px; max-width: none; }
+.legal h3 { font-size: 19px; margin: 24px 0 6px; }
+.legal p, .legal li { font-size: 16px; line-height: 1.75; }
 
-h1 em {
-  font-style: normal;
-  color: var(--brass);
-}
+/* ---------- footer ---------- */
+footer.site { border-top: 1px solid var(--rule); padding: 44px 0 64px;
+  font-family: var(--mono); font-size: 11px; letter-spacing: .08em; color: var(--muted); }
+footer.site a { color: var(--muted); text-decoration: none; }
+footer.site a:hover { color: var(--brass); }
+footer.site p { max-width: none; margin: 0 0 8px; }
 
-h2 {
-  font-family: "Instrument Serif", Georgia, serif;
-  font-size: 1.55rem;
-  line-height: 1.2;
-  font-weight: 400;
-  margin: 2.75rem 0 0.75rem;
-}
-
-h3 {
-  font-size: 1rem;
-  font-weight: 500;
-  margin: 1.75rem 0 0.5rem;
-}
-
-.standfirst {
-  font-size: 1.1rem;
-  color: var(--muted);
-  margin-top: 1.25rem;
-}
-
-.kicker {
-  font-size: 0.65rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-p {
-  margin: 0.85rem 0;
-}
-
-ul {
-  padding-left: 1.2rem;
-}
-
-li {
-  margin: 0.5rem 0;
-}
-
-a {
-  color: var(--forest);
-  text-decoration-color: var(--brass);
-  text-underline-offset: 3px;
-}
-
-.card {
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 1.25rem 1.5rem;
-  margin: 1.5rem 0;
-}
-
-.mono {
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 0.78rem;
-  color: var(--muted);
-}
-
-.strands {
-  display: grid;
-  gap: 1rem;
-  margin: 1.5rem 0;
-}
-
-@media (min-width: 40rem) {
-  .strands {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-.strand {
-  border-top: 2px solid var(--brass);
-  padding-top: 0.75rem;
-}
-
-.strand h3 {
-  margin-top: 0;
-}
-
-.strand p {
-  font-size: 0.95rem;
-  color: var(--muted);
-}
-
-footer.site {
-  border-top: 1px solid var(--line);
-  margin-top: 4rem;
-  padding: 2rem 0 3rem;
-  font-size: 0.85rem;
-  color: var(--muted);
-}
-
-footer.site a {
-  color: var(--muted);
-}
-
-.legal h2 {
-  font-size: 1.25rem;
-}
-
-.legal {
-  padding-bottom: 2rem;
-}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
